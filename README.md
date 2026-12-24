@@ -1,0 +1,1 @@
+"Learning and portfolio project. Uses public Steam Web API data."
