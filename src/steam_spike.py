@@ -1,5 +1,7 @@
 import requests
 
+from src.games import load_games
+
 PLAYERS_URL = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
 NEWS_URL = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
 
@@ -19,10 +21,9 @@ def get_news(appid, count=5):
 
 
 if __name__ == "__main__":
-    appids = (1867240, 3513350, 4508340, 3564740, 2694490)
+    appids = [g["app_id"] for g in load_games()]
     for appid in appids:
         print(appid, get_player_count(appid))
-
     news = get_news(appids[0])
     appnews = news["appnews"]
     print("appnews keys:", list(appnews.keys()))
