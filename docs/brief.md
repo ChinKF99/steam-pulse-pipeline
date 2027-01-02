@@ -18,11 +18,12 @@ Collect Steam concurrent player counts for a config-driven list of games on a sc
 - **Daily peak:** the highest `player_count` among a game's snapshots on a UTC calendar day.
 - **Coverage:** `snapshots_collected / 96` for a game on a UTC day. A day with coverage below 90% (fewer than 87 snapshots) is a **bad day**. Bad days are excluded from patch-effect windows.
 - **Missing snapshot:** an expected 15-minute slot with no stored row.
-- **Patch post (v2 rule, precision-first):** an OFFICIAL news post (feedname = steam_community_announcements)
+- **Patch post (v2.1 rule, precision-first):** an OFFICIAL news post (feedname = steam_community_announcements)
   whose title, case-insensitive, contains "patch" or "hotfix", or "version" followed by a number (e.g. Version 4.0),
-  or a three-part number such as 0.3.3. The word "update" alone is not used.
-  - Known misses: release posts like "Season 03 is now live" or "1.0 Full Release", client/launcher notices,
-    and titles in other languages from official feeds.
+  or a three-part number such as 0.3.3, AND does not contain "preview" or "recap".
+  The word "update" alone is not used.
+  - Known misses: release posts like "Season 03 is now live", "1.0 Full Release", client/launcher notices,
+    maintenance notices, and official titles in other languages.
   - Posts from news sites (PlayGround.ru, GamingOnLinux, etc.) are never patch posts.
 - **Patch event:** the earliest flagged post for a game, plus any flagged post from the same game within 48 hours
   after it. Patch effect is measured per event, not per post.
