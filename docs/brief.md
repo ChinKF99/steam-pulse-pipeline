@@ -18,10 +18,14 @@ Collect Steam concurrent player counts for a config-driven list of games on a sc
 - **Daily peak:** the highest `player_count` among a game's snapshots on a UTC calendar day.
 - **Coverage:** `snapshots_collected / 96` for a game on a UTC day. A day with coverage below 90% (fewer than 87 snapshots) is a **bad day**. Bad days are excluded from patch-effect windows.
 - **Missing snapshot:** an expected 15-minute slot with no stored row.
-- **Patch post (v1 rule, precision-first):** a news post whose title, case-insensitive, contains "patch" or "hotfix", or matches a version-number pattern such as `0.3.3` or `v1.2`. The word "update" is NOT used, because it also matches roadmap and announcement posts.
-  - Known misses: titles in other languages, vague titles.
-  - Known false positives: titles that mention a version number without being a patch.
-  - Check the rule against at least 50 hand-labelled titles and report how often it is right.
+- **Patch post (v2 rule, precision-first):** an OFFICIAL news post (feedname = steam_community_announcements)
+  whose title, case-insensitive, contains "patch" or "hotfix", or "version" followed by a number (e.g. Version 4.0),
+  or a three-part number such as 0.3.3. The word "update" alone is not used.
+  - Known misses: release posts like "Season 03 is now live" or "1.0 Full Release", client/launcher notices,
+    and titles in other languages from official feeds.
+  - Posts from news sites (PlayGround.ru, GamingOnLinux, etc.) are never patch posts.
+- **Patch event:** the earliest flagged post for a game, plus any flagged post from the same game within 48 hours
+  after it. Patch effect is measured per event, not per post.
 - **Patch effect:** for a patch post on UTC date D, `mean(daily peak, D+1 to D+7) - mean(daily peak, D-7 to D-1)`, also shown as a % of the before-mean. Exclude day D itself. Require at least 5 valid (non-bad) days in each window. If another patch post falls inside either window, flag the row as "overlapping" and report it separately.
 - **News post identity:** the post's `gid` field (assumed unique and stable; to be verified on a larger sample).
 - **Time rule:** all stored timestamps are UTC. The news `date` field is assumed to be a Unix timestamp (to be verified), converted to UTC.
@@ -57,6 +61,7 @@ See `docs/terms_steam.md`. Key points: 100,000 calls a day, documented endpoints
 - Counts may be cached by Valve's edge servers, so two close snapshots can be identical (observed once in testing; measure it).
 - News posts are not structured as patch notes. Patch flagging is a heuristic, and many posts are not in English.
 - Valve can change or end the API without notice, and the API terms date from 2010.
+- Player counts start on the day collection starts, so only events with at least 7 days of data on both sides can be analysed.
 
 ## Risks and assumptions
 - Assumption: the keyless endpoint keeps working. Mitigation: register an API key (see terms note).
