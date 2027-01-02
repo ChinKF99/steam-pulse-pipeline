@@ -9,3 +9,5 @@ games:
     name: "Where Winds Meet"
   - app_id: 2694490
     name: "Path of Exile 2"
+  - app_id: 230410
+    name: "Warframe"

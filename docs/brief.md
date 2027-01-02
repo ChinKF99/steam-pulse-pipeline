@@ -17,6 +17,10 @@ Collect Steam concurrent player counts for a config-driven list of games on a sc
 - **Snapshot interval:** every 15 minutes, so 96 expected snapshots per game per day. Call volume = 96 x number of games. With 20 games that is 1,920 calls a day, under 2% of the 100,000 daily limit.
 - **Daily peak:** the highest `player_count` among a game's snapshots on a UTC calendar day.
 - **Coverage:** `snapshots_collected / 96` for a game on a UTC day. A day with coverage below 90% (fewer than 87 snapshots) is a **bad day**. Bad days are excluded from patch-effect windows.
+- **Coverage note:** the strict rule depends on each studio's naming. Games like Path of Exile 2 and Warframe
+  announce updates without the words patch/hotfix/version number, so they produce no strict patch events.
+  Patch-effect analysis (question 1) covers games with at least one strict event.
+  A broader "release-like" flag is planned, to be designed from hand-labelled data.
 - **Missing snapshot:** an expected 15-minute slot with no stored row.
 - **Patch post (v2.1 rule, precision-first):** an OFFICIAL news post (feedname = steam_community_announcements)
   whose title, case-insensitive, contains "patch" or "hotfix", or "version" followed by a number (e.g. Version 4.0),
